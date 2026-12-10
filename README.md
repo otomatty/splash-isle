@@ -94,10 +94,10 @@ npm run preview            # ビルドして http://localhost:8787 で起動
 
 4. **クライアント ID とシークレットを設定してデプロイ**
 
-   - `wrangler.jsonc` の `vars.GOOGLE_CLIENT_ID` にクライアント ID を書く（公開してよい値）
-   - シークレットは設定ファイルに書かず、`.secrets.env`（Git 管理外）に 1 行で書く
+   - クライアント ID とシークレットは設定ファイルに書かず、`.secrets.env`（Git 管理外）に書く
 
      ```
+     GOOGLE_CLIENT_ID=ここにクライアント ID
      GOOGLE_CLIENT_SECRET=ここにシークレット
      ```
 
@@ -105,8 +105,8 @@ npm run preview            # ビルドして http://localhost:8787 で起動
    npm run deploy:first   # 初回だけ。ビルド → シークレットつきで wrangler deploy
    ```
 
-   `wrangler.jsonc` で `GOOGLE_CLIENT_SECRET` を必須にしているため、初回はシークレットを一緒に送らないとデプロイが止まります。
-   2 回目以降も、新しいマイグレーションがある場合は `npm run db:migrate` を適用してから `npm run deploy` を実行します。冒険ファイルB・Cには `0002_save_slots.sql`、複数端末の同時保存には `0003_save_revisions.sql` が必要です。シークレットを入れ替えるときは `npx wrangler secret put GOOGLE_CLIENT_SECRET` を使います。
+   `wrangler.jsonc` で `GOOGLE_CLIENT_ID` と `GOOGLE_CLIENT_SECRET` を必須にしているため、初回はこの 2 つを一緒に送らないとデプロイが止まります。
+   2 回目以降も、新しいマイグレーションがある場合は `npm run db:migrate` を適用してから `npm run deploy` を実行します。冒険ファイルB・Cには `0002_save_slots.sql`、複数端末の同時保存には `0003_save_revisions.sql` が必要です。クライアントを入れ替えるときは `npx wrangler secret put GOOGLE_CLIENT_ID` と `npx wrangler secret put GOOGLE_CLIENT_SECRET` を使います。
 
    独自ドメインを使う場合は `wrangler.jsonc` に `routes`（`custom_domain: true`）を追加し、手順 3 のリダイレクト URI も合わせます。
 

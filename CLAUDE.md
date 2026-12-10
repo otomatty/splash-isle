@@ -8,7 +8,7 @@
 - **素材はすべてコードで生成する。** 画像・3D モデル・音声のファイルを追加しない（地形・建物・キャラクター・効果音・BGM まで手続き的に作っている）。
 - **解像度の下限を下げない。** `src/engine/renderer.ts` の `MIN_PIXELS`（1280×720 相当）はどの品質設定でも保つ。
 - **高性能な GPU がなくても動くこと。** 追加した表現は「低」設定で切れるようにし、ドローコールと三角形数を増やしすぎない（町の初期視点で 高 約 126 万 / 中 約 85 万 / 低 約 57 万 三角形、ドローコール約 290 が現状の目安）。
-- **秘密の値をコミットしない。** `.dev.vars` と `.secrets.env` は Git 管理外。`GOOGLE_CLIENT_ID` と D1 の `database_id` は公開してよい値。
+- **秘密の値をコミットしない。** `.dev.vars` と `.secrets.env` は Git 管理外。Google の `GOOGLE_CLIENT_ID` と `GOOGLE_CLIENT_SECRET` は Cloudflare のシークレットで管理する。D1 の `database_id` は公開してよい値。
 - 物理エンジンは入れない。当たり判定は `src/world/colliders.ts` の自前実装。
 
 ## コマンド
